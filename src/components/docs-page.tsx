@@ -14,7 +14,7 @@ export function DocsPage({ title, description, label, sections }: {
     <main>
       <header className="site-header container">
         <Link className="wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link>
-        <nav className="main-nav" aria-label="Main navigation"><Link href="/docs">Documentation</Link><Link href="/docs/security">Security</Link><a href="mailto:developers@kryptopos.com">Support ↗</a></nav>
+        <nav className="main-nav" aria-label="Main navigation"><Link href="/docs">Documentation</Link><Link href="/docs/security">Security</Link><a href="/docs">Guides ↗</a></nav>
         <Link className="nav-cta" href="/">Portal home <span aria-hidden="true">↗</span></Link>
       </header>
       <section className="docs-hero container">
@@ -26,7 +26,7 @@ export function DocsPage({ title, description, label, sections }: {
         <aside className="docs-sidebar"><span>DOCUMENTATION</span>{links.map(([href, text]) => <Link href={href} key={href}>{text}</Link>)}</aside>
         <article className="docs-main article-content">{sections.map((section) => <section className="article-section" key={section.heading}><h2>{section.heading}</h2>{section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}</article>
       </section>
-      <footer className="site-footer container"><Link className="wordmark footer-wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link><span>Developer resources for KryptoPOS.</span><a href="mailto:developers@kryptopos.com">Developer support ↗</a><small>© {new Date().getFullYear()} KryptoPOS.</small></footer>
+      <footer className="site-footer container"><Link className="wordmark footer-wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link><span>Developer resources for KryptoPOS.</span><a href="/docs">Developer guides ↗</a><small>© {new Date().getFullYear()} KryptoPOS.</small></footer>
     </main>
   );
 }
