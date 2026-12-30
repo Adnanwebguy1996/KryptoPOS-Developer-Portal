@@ -18,7 +18,7 @@ export default function DocsPage() {
     <main>
       <header className="site-header container">
         <Link className="wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link>
-        <nav className="main-nav" aria-label="Main navigation"><Link href="/docs">Documentation</Link><Link href="/docs/security">Security</Link><a href="mailto:developers@kryptopos.com">Support ↗</a></nav>
+        <nav className="main-nav" aria-label="Main navigation"><Link href="/docs">Documentation</Link><Link href="/docs/security">Security</Link><a href="/docs">Guides ↗</a></nav>
         <Link className="nav-cta" href="/">Portal home <span aria-hidden="true">↗</span></Link>
       </header>
       <section className="docs-hero container">
@@ -31,7 +31,7 @@ export default function DocsPage() {
         <div className="docs-sidebar"><span>DOCUMENTATION</span><Link className="active" href="/docs">Overview</Link><Link href="/docs/quickstart">Quickstart</Link><Link href="/docs/security">Authentication & security</Link><Link href="/docs/payments">Payment lifecycle</Link><Link href="/docs/webhooks">Webhooks</Link></div>
         <div className="docs-main"><p className="eyebrow">GUIDES</p><h2>Choose your starting point</h2><div className="guide-list">{guides.map((guide) => <Link className="guide-row" href={guide.href} key={guide.number}><span className="guide-number">{guide.number}</span><div><small>{guide.label}</small><h3>{guide.title}</h3><p>{guide.description}</p></div><span className="guide-arrow">↗</span></Link>)}</div></div>
       </section>
-      <footer className="site-footer container"><Link className="wordmark footer-wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link><span>Developer resources for KryptoPOS.</span><a href="mailto:developers@kryptopos.com">Developer support ↗</a><small>© {new Date().getFullYear()} KryptoPOS.</small></footer>
+      <footer className="site-footer container"><Link className="wordmark footer-wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link><span>Developer resources for KryptoPOS.</span><a href="/docs">Developer guides ↗</a><small>© {new Date().getFullYear()} KryptoPOS.</small></footer>
     </main>
   );
 }
