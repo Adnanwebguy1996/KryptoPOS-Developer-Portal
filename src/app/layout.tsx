@@ -1,16 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://developers.kryptopos.com";
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "KryptoPOS Developers",
-    template: "%s | KryptoPOS Developers",
-  },
-  description:
-    "Developer resources for integrating KryptoPOS payment capabilities into websites and applications.",
+  ...(configuredSiteUrl ? { metadataBase: new URL(configuredSiteUrl) } : {}),
+  title: { default: "KryptoPOS Developers", template: "%s | KryptoPOS Developers" },
+  description: "Developer resources for integrating KryptoPOS payment capabilities into websites and applications.",
   applicationName: "KryptoPOS Developer Portal",
   keywords: ["KryptoPOS", "payment API", "developer documentation", "crypto payments", "webhooks"],
   openGraph: {
@@ -22,15 +18,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#080d14",
-  colorScheme: "dark",
-};
+export const viewport: Viewport = { themeColor: "#080d14", colorScheme: "dark" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+  return <html lang="en"><body>{children}</body></html>;
 }
