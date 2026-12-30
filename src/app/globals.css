@@ -157,3 +157,15 @@ a:focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; border-ra
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.article-section { padding: 0 0 29px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.article-section h2 { margin: 0 0 13px; font-size: 19px; letter-spacing: -.035em; }
+.article-section p, .article-section li { color: var(--muted); font-size: 12px; line-height: 1.85; }
+.article-section p { margin: 0 0 12px; }
+.article-section ul { margin: 12px 0 0; padding-left: 19px; }
+.article-section li { padding: 3px 0; }
+.article-section li::marker { color: var(--mint); }
+@media (max-width: 650px) {
+  .article-section h2 { font-size: 17px; }
+  .article-section p, .article-section li { font-size: 11px; }
+}
