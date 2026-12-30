@@ -41,7 +41,7 @@ export default function Home() {
         <nav className="main-nav" aria-label="Main navigation">
           <Link href="/docs">Documentation</Link>
           <Link href="/docs/security">Security</Link>
-          <a href="mailto:developers@kryptopos.com">Support <span aria-hidden="true">↗</span></a>
+          <a href="/docs">Integration guides <span aria-hidden="true">↗</span></a>
         </nav>
         <Link className="nav-cta" href="/docs">Read the docs <span aria-hidden="true">↗</span></Link>
       </header>
@@ -57,7 +57,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/docs">Explore documentation <span aria-hidden="true">↗</span></Link>
-            <a className="button button-quiet" href="mailto:developers@kryptopos.com">Talk to the team</a>
+            <a className="button button-quiet" href="/docs">View integration guides</a>
           </div>
           <div className="hero-note"><span className="note-line" /> Independent developer portal · API integration resources</div>
         </div>
@@ -120,7 +120,7 @@ export default function Home() {
       <footer className="site-footer container">
         <Link className="wordmark footer-wordmark" href="/"><span className="brand-symbol">K</span><span>KryptoPOS <em>Developers</em></span></Link>
         <span>Developer resources for KryptoPOS.</span>
-        <a href="mailto:developers@kryptopos.com">Developer support ↗</a>
+        <a href="/docs">Developer guides ↗</a>
         <small>© {new Date().getFullYear()} KryptoPOS. All rights reserved.</small>
       </footer>
     </main>
