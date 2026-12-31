@@ -2,7 +2,7 @@
 import { useState, type FormEvent } from "react";
 
 type ApiKey = { id: string; name: string; key_prefix: string; scopes: string[]; environment: "test" | "live"; created_at: string; last_used_at: string | null; revoked_at: string | null; };
-const availableScopes = ["payments:read", "payments:write", "webhooks:read", "webhooks:write"];
+const availableScopes = ["payments:read", "payments:write"];
 
 export function ApiKeyManager({ initialKeys }: { initialKeys: ApiKey[] }) {
   const [keys, setKeys] = useState(initialKeys);
