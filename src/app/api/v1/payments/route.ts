@@ -20,6 +20,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_api_key" }, { status: 401 });
   }
   if (!credential.scopes.includes("payments:write")) return NextResponse.json({ error: "insufficient_scope", required: "payments:write" }, { status: 403 });
+  const { error: usageError } = await admin.from("developer_api_keys").update({ last_used_at: new Date().toISOString() }).eq("id", credential.id);
+  if (usageError) return NextResponse.json({ error: "credential_store_unavailable" }, { status: 503 });
   return NextResponse.json({
     error: "payment_engine_not_connected",
     message: "Your API key is valid, but payment creation is not enabled until the KryptoPOS payment engine is connected."
