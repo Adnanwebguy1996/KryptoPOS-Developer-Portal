@@ -2,20 +2,29 @@
 
 An independent Next.js portal for developers integrating KryptoPOS payment capabilities into their own applications.
 
-## Current implementation
+## Developer platform foundation
 
-- Responsive developer portal landing page.
-- Documentation overview and guides for quickstart, security, payment lifecycle and webhooks.
-- Shared documentation page layout and responsive design system.
-- Page metadata, Open Graph defaults, robots and sitemap routes.
-- Baseline security response headers.
-- TypeScript validation script and GitHub Actions build workflow.
+- Supabase email/password registration and sign-in using server-managed cookie sessions.
+- Protected developer dashboard.
+- Per-user API key creation, scoped permissions, one-time secret reveal and revocation.
+- API key secrets are generated on the server; only SHA-256 hashes are stored.
+- Versioned API health route and a payment endpoint that fails closed until the real payment engine is connected.
+- Database migration with row-level security and per-user credential isolation.
 
-## Important API status
+## Required environment
 
-This repository is the developer portal foundation. It is not yet connected to a production payment API and does not currently issue real developer credentials, create payments or verify payment status.
+Configure these values in Vercel for the developer portal project and in `.env.local` for local development:
 
-Do not treat the documentation as a live endpoint contract. The API base URL, authentication format, request/response schemas, supported assets, payment states, settlement behavior and webhook signature format must be confirmed against the actual KryptoPOS payment engine before implementation.
+- `NEXT_PUBLIC_SUPABASE_URL`: URL for the existing `kryptopos-prod` Supabase project.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`: its publishable key.
+- `SUPABASE_SECRET_KEY`: server-only Supabase secret key used to validate API credentials on public API requests. Never add a `NEXT_PUBLIC_` prefix.
+- `NEXT_PUBLIC_SITE_URL`: actual portal origin.
+
+The Supabase secret key must never be committed to GitHub or exposed to the browser.
+
+## Database setup
+
+Apply `supabase/migrations/20261231100000_developer_api_keys.sql` to the `kryptopos-prod` project. It creates the API-key table and row-level security policies. Do not enable public access to raw API-key hashes.
 
 ## Local development
 
@@ -26,44 +35,21 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+## API status
 
-## Validation
+- `GET /api/v1/health` reports the developer API foundation status.
+- `POST /api/v1/payments` validates the bearer API key and scope, then deliberately returns `503 payment_engine_not_connected` until the real KryptoPOS payment engine adapter, custody model, supported assets and settlement behavior have been verified.
+- Webhook registration and delivery are not active yet. Do not claim a payment is confirmed based on a browser redirect.
 
-```bash
-npm run typecheck
-npm run build
-```
+## Security
 
-GitHub Actions runs the type-check and production build on pushes and pull requests targeting `main`.
-
-## Environment
-
-Copy `.env.example` to `.env.local` for local configuration. Set `NEXT_PUBLIC_SITE_URL` to the actual portal origin when the Vercel project and production domain are ready. Do not add secrets to this public variable.
-
-## Planned platform milestones
-
-1. Review the existing KryptoPOS payment engine and agree on the public API contract.
-2. Confirm the custody, payment routing and settlement model.
-3. Implement developer registration, organizations and tenant isolation.
-4. Implement scoped API credentials with hashed storage, one-time reveal, rotation and revocation.
-5. Implement payment endpoints with idempotency and server-side verification.
-6. Implement signed webhooks, replay protection, retries and delivery logs.
-7. Publish verified API reference material and integration examples.
-
-## Security baseline
-
-- Keep service-role credentials, API secrets, wallet private keys and signing secrets server-side.
-- Never treat a browser redirect as proof that a payment succeeded.
-- Enforce tenant isolation and authorization on every server-side operation.
-- Store only cryptographic hashes of API secrets and reveal new secrets once.
-- Verify webhook signatures and timestamps before processing.
-- Make payment creation and webhook processing idempotent.
+- Keep Supabase secret keys, payment-engine credentials, webhook signing material and wallet secrets server-side.
+- Enforce row-level security for developer data.
+- Store API-key hashes, never raw secrets.
+- Reveal new API secrets once and support revocation.
+- Payment creation must use idempotency keys and server-side payment status.
+- Webhook delivery must use signatures, timestamps, replay protection, retries and delivery logs.
 
 ## Deployment
 
-Create a dedicated Vercel project linked to this repository:
-
-`Adnanwebguy1996/KryptoPOS-Developer-Portal`
-
-Use the repository root as the project root. Do not connect this project to or deploy it from the separate Krypto-Schweiz repository.
+This project must remain linked to `Adnanwebguy1996/KryptoPOS-Developer-Portal`, separate from the Krypto-Schweiz repository.
