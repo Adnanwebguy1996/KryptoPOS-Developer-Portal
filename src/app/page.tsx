@@ -11,7 +11,7 @@ const capabilities = [
   {
     number: "02",
     title: "Credentials built securely",
-    description: "The planned account system is designed around scoped credentials, one-time secret display and revocation.",
+    description: "Manage scoped API credentials with one-time secret display, per-account isolation and revocation.",
     href: "/docs/security",
     link: "Read the security approach",
   },
@@ -25,8 +25,8 @@ const capabilities = [
 ];
 
 const steps = [
-  ["01", "Create your developer account", "Registration and organization management are part of the upcoming account release."],
-  ["02", "Connect with an API credential", "Issue a scoped key for your environment and keep the secret on your server."],
+  ["01", "Create your developer account", "Register with your email and sign in to your protected developer workspace."],
+  ["02", "Create a scoped API credential", "Generate a test or live key, copy it once and keep the secret on your server."],
   ["03", "Build and verify your payment flow", "Use server-side payment status and signed events—not a browser redirect—to confirm outcomes."],
 ];
 
@@ -43,7 +43,7 @@ export default function Home() {
           <Link href="/docs/security">Security</Link>
           <a href="/docs">Integration guides <span aria-hidden="true">↗</span></a>
         </nav>
-        <Link className="nav-cta" href="/docs">Read the docs <span aria-hidden="true">↗</span></Link>
+        <Link className="nav-cta" href="/login">Developer sign in <span aria-hidden="true">↗</span></Link>
       </header>
 
       <section className="hero container">
@@ -56,7 +56,7 @@ export default function Home() {
             Find the integration guides, security practices and developer resources in one place.
           </p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="/docs">Explore documentation <span aria-hidden="true">↗</span></Link>
+            <Link className="button button-primary" href="/login">Create developer account <span aria-hidden="true">↗</span></Link>
             <a className="button button-quiet" href="/docs">View integration guides</a>
           </div>
           <div className="hero-note"><span className="note-line" /> Independent developer portal · API integration resources</div>
@@ -103,7 +103,7 @@ export default function Home() {
 
       <section className="steps-section">
         <div className="container steps-layout">
-          <div><p className="eyebrow">THE JOURNEY</p><h2>From first request<br />to live integration.</h2><p className="steps-intro">A straightforward developer journey is the goal. Account and API functionality will be enabled only after the production API contract is confirmed.</p></div>
+          <div><p className="eyebrow">THE JOURNEY</p><h2>From first request<br />to live integration.</h2><p className="steps-intro">Create an account and manage credentials today. Payment operations remain disabled until the production API contract is confirmed.</p></div>
           <div className="steps-list">
             {steps.map(([number, title, description]) => (
               <div className="step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></div>
