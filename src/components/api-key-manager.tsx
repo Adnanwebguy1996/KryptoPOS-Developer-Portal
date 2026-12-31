@@ -51,7 +51,7 @@ export function ApiKeyManager({ initialKeys }: { initialKeys: ApiKey[] }) {
         <label htmlFor="key-name">Key name</label>
         <input id="key-name" value={name} maxLength={80} onChange={e => setName(e.target.value)} required />
         <div className="key-form-row">
-          <div><label htmlFor="key-environment">Environment</label><select id="key-environment" value={environment} onChange={e => setEnvironment(e.target.value as "test" | "live")}><option value="test">Test</option><option value="live">Live</option></select></div>
+          <div><label htmlFor="key-environment">Environment</label><select id="key-environment" value={environment} onChange={e => setEnvironment(e.target.value as "test" | "live")}><option value="test">Test</option><option value="live" disabled>Live (coming soon)</option></select></div>
           <div><label>Permissions</label><div className="scope-grid">{availableScopes.map(scope => <label className="scope-option" key={scope}><input type="checkbox" checked={scopes.includes(scope)} onChange={e => setScopes(current => e.target.checked ? [...current, scope] : current.filter(item => item !== scope))} />{scope}</label>)}</div></div>
         </div>
         <button className="button button-primary" disabled={busy || scopes.length === 0}>{busy ? "Working…" : "Generate API key"}</button>
