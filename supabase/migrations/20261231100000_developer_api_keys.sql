@@ -19,7 +19,8 @@ create index if not exists developer_api_keys_user_created_idx on public.develop
 create index if not exists developer_api_keys_active_prefix_idx on public.developer_api_keys (key_prefix) where revoked_at is null;
 alter table public.developer_api_keys enable row level security;
 revoke all on table public.developer_api_keys from anon;
-grant select, insert, update on table public.developer_api_keys to authenticated;
+grant select, insert on table public.developer_api_keys to authenticated;
+grant update (revoked_at) on table public.developer_api_keys to authenticated;
 drop policy if exists "Users can view their own API keys" on public.developer_api_keys;
 create policy "Users can view their own API keys" on public.developer_api_keys for select to authenticated using ((select auth.uid()) = user_id);
 drop policy if exists "Users can create their own API keys" on public.developer_api_keys;
