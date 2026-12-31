@@ -25,7 +25,8 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object") return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   const input = body as { name?: unknown; environment?: unknown; scopes?: unknown };
   const name = typeof input.name === "string" ? input.name.trim() : "";
-  const environment = input.environment === "live" ? "live" : "test";
+  if (input.environment === "live") return NextResponse.json({ error: "live_keys_not_available_yet" }, { status: 400 });
+  const environment = "test";
   const requestedScopes = Array.isArray(input.scopes) ? input.scopes : ["payments:read"];
   const scopes = [...new Set(requestedScopes.filter((scope): scope is string => typeof scope === "string" && allowedScopes.has(scope)))];
   if (name.length < 1 || name.length > 80) return NextResponse.json({ error: "name_must_be_1_to_80_characters" }, { status: 400 });
