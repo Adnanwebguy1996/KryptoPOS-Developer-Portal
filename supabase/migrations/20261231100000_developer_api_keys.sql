@@ -26,5 +26,5 @@ create policy "Users can view their own API keys" on public.developer_api_keys f
 drop policy if exists "Users can create their own API keys" on public.developer_api_keys;
 create policy "Users can create their own API keys" on public.developer_api_keys for insert to authenticated with check ((select auth.uid()) = user_id);
 drop policy if exists "Users can revoke their own API keys" on public.developer_api_keys;
-create policy "Users can revoke their own API keys" on public.developer_api_keys for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "Users can revoke their own API keys" on public.developer_api_keys for update to authenticated using ((select auth.uid()) = user_id and revoked_at is null) with check ((select auth.uid()) = user_id and revoked_at is not null);
 comment on table public.developer_api_keys is 'Developer API credentials. key_hash stores SHA-256 only; raw secrets are never persisted.';
